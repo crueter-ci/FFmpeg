@@ -123,7 +123,7 @@ flags() {
 	CXX=g++
 
 	# main flags
-	off avdevice avformat doc everything ffmpeg ffprobe network
+	off avdevice avformat doc everything ffmpeg ffprobe network iconv
 	on static filter=yadif,scale small pic swresample
 
 	for codec in h264 vp8 vp9 opus; do
@@ -177,7 +177,6 @@ flags() {
 	# macOS + iOS
 	if macos || ios; then
 		videotoolbox
-		off iconv
 
 		if macos; then
 			echo "--extra-cflags=-mmacosx-version-min=13.0"
